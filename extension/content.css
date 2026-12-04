@@ -1,0 +1,46 @@
+:root {
+  --tcf-rt-size: 0.62em;
+  --tcf-rt-opacity: 0.92;
+  --tcf-rt-color: inherit;
+}
+
+ruby.tcf-ruby {
+  ruby-position: over;
+  ruby-align: center;
+  line-height: 2.05;
+  margin: 0 0.02em;
+}
+
+ruby.tcf-ruby > rt.tcf-rt {
+  font-size: var(--tcf-rt-size, 0.62em);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  opacity: var(--tcf-rt-opacity, 0.92);
+  color: var(--tcf-rt-color, inherit);
+  user-select: none;
+  -moz-user-select: none;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+html.tcf-hover-only ruby.tcf-ruby > rt.tcf-rt {
+  opacity: 0;
+}
+
+html.tcf-hover-only ruby.tcf-ruby:hover > rt.tcf-rt,
+html.tcf-hover-only .chat-line__message:hover ruby.tcf-ruby > rt.tcf-rt,
+html.tcf-hover-only .seventv-user-message:hover ruby.tcf-ruby > rt.tcf-rt,
+html.tcf-hover-only .seventv-message:hover ruby.tcf-ruby > rt.tcf-rt,
+html.tcf-hover-only .video-chat__message:hover ruby.tcf-ruby > rt.tcf-rt {
+  opacity: var(--tcf-rt-opacity, 0.92);
+}
+
+html.tcf-disabled ruby.tcf-ruby {
+  line-height: inherit;
+  margin: 0;
+}
+
+html.tcf-disabled ruby.tcf-ruby > rt.tcf-rt {
+  display: none !important;
+}

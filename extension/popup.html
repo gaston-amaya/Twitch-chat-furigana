@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twitch Chat Furigana</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon-96.png" alt="Twitch Chat Furigana" class="logo" />
+      <div>
+        <div class="title-row">
+          <h1>Twitch Chat Furigana</h1>
+        </div>
+        <p class="status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="dict-status">Offline • Ready</span>
+        </p>
+      </div>
+    </div>
+    <label class="switch" title="Enable or disable furigana in Twitch chat">
+      <input type="checkbox" id="toggle-enabled" checked />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="preview-card">
+    <div class="preview-top">
+      <span class="preview-label">Live Chat Preview</span>
+      <span class="badge-scope">Twitch • 7TV • BTTV • FFZ</span>
+    </div>
+    <div id="preview-box" class="preview-message">
+      <span class="preview-user" id="preview-user">viewer_jp:</span>
+      <span class="preview-body" id="preview-body"></span>
+    </div>
+    <input
+      type="text"
+      id="preview-input"
+      class="preview-input"
+      value="初見です！配信助かる 草"
+      placeholder="Type Japanese text to test..."
+      spellcheck="false"
+    />
+  </section>
+
+  <section class="controls" id="controls-section">
+    <div class="control-row">
+      <div class="control-label">
+        <span>Reading Style</span>
+      </div>
+      <div class="segmented" id="mode-segmented">
+        <button type="button" class="seg-btn active" data-mode="hiragana">
+          Hiragana <span class="seg-hint">かな</span>
+        </button>
+        <button type="button" class="seg-btn" data-mode="romaji">
+          Romaji <span class="seg-hint">abc</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sliders-grid">
+      <div class="control-row">
+        <div class="control-label">
+          <span>Size</span>
+          <strong id="size-value">62%</strong>
+        </div>
+        <input type="range" id="range-size" min="45" max="95" step="1" value="62" />
+      </div>
+
+      <div class="control-row">
+        <div class="control-label">
+          <span>Opacity</span>
+          <strong id="opacity-value">92%</strong>
+        </div>
+        <input type="range" id="range-opacity" min="40" max="100" step="2" value="92" />
+      </div>
+    </div>
+
+    <div class="control-row">
+      <div class="control-label">
+        <span>Reading Color</span>
+      </div>
+      <div class="color-swatches" id="color-swatches">
+        <button type="button" class="swatch active" data-color="inherit" title="Match chat text color">Auto</button>
+        <button type="button" class="swatch" data-color="#c4b5fd" style="--swatch:#c4b5fd" title="Twitch Lavender"></button>
+        <button type="button" class="swatch" data-color="#67e8f9" style="--swatch:#67e8f9" title="Sky Cyan"></button>
+        <button type="button" class="swatch" data-color="#6ee7b7" style="--swatch:#6ee7b7" title="Mint Green"></button>
+        <button type="button" class="swatch" data-color="#fde047" style="--swatch:#fde047" title="Warm Gold"></button>
+        <button type="button" class="swatch" data-color="#f9a8d4" style="--swatch:#f9a8d4" title="Sakura Pink"></button>
+      </div>
+    </div>
+
+    <div class="toggles-group">
+      <label class="checkbox-row" for="toggle-hover">
+        <div>
+          <span class="checkbox-title">Hover-to-reveal mode</span>
+          <span class="checkbox-sub">Hide readings until hovering a message</span>
+        </div>
+        <input type="checkbox" id="toggle-hover" />
+      </label>
+
+      <label class="checkbox-row" for="toggle-usernames">
+        <div>
+          <span class="checkbox-title">Include kanji usernames</span>
+          <span class="checkbox-sub">Also annotate Japanese display names in chat</span>
+        </div>
+        <input type="checkbox" id="toggle-usernames" />
+      </label>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Private &amp; offline • No data collected</span>
+    <button type="button" id="btn-reset" class="reset-btn">Reset</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "twitch-chat-furigana",
+  "version": "1.0.0",
+  "description": "Firefox extension that adds Hiragana or Romaji furigana above Kanji in Twitch chat.",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/kuromoji-engine.js --bundle --platform=browser --format=iife --outfile=extension/lib/kuromoji-engine.js",
+    "test": "node test/verify.js",
+    "package": "npm run build && python scripts/package.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "kuromoji": "^0.1.2"
+  }
+}
